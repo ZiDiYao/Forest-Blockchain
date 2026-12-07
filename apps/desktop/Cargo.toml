@@ -1,0 +1,16 @@
+[package]
+name = "forest-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+native = ["dep:forest-render", "forest-render/native"]
+
+[dependencies]
+forest-render = { workspace = true, optional = true }
+
+[lints]
+workspace = true

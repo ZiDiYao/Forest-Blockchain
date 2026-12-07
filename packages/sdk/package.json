@@ -1,0 +1,18 @@
+{
+  "name": "@forest/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Provisional data contracts for code-authored Forest creations.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}
