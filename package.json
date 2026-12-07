@@ -1,0 +1,12 @@
+{
+  "name": "forest-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=24 <25", "npm": ">=11 <12" },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": { "typescript": "7.0.2" }
+}

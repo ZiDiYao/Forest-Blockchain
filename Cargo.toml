@@ -1,6 +1,31 @@
-[package]
-name = "forest"
+[workspace]
+resolver = "3"
+members = ["apps/*", "crates/*"]
+default-members = ["apps/desktop", "apps/executor", "apps/world-node"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100.1"
+repository = "https://github.com/ZiDiYao/Forest-Blockchain"
 
-[dependencies]
+[workspace.dependencies]
+forest-model = { path = "crates/model" }
+forest-runtime = { path = "crates/runtime" }
+forest-render = { path = "crates/render" }
+forest-protocol = { path = "crates/protocol" }
+bevy = { version = "=0.20.1", default-features = false, features = ["std"] }
+glam = "0.30"
+rquickjs = { version = "=0.15.0", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
